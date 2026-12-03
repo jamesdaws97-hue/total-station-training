@@ -172,8 +172,8 @@
           const host = r.closest('.live'); if (host) {
             const fmt = v => { const sec = Math.round(Math.abs(v)); if (sec > 270) return '****'; const m = Math.floor(sec / 60), s2 = sec % 60; return (v < 0 && sec ? '-' : '') + m + '′' + String(s2).padStart(2, '0') + '″'; };
             const xv = bx * 15 + (t > 4.5 ? 8 : 0), yv = by * 15 + (t > 9.5 ? 2 : 0);
-            const tx = host.querySelector('.tx'), ty = host.querySelector('.ty'), b2 = host.querySelector('.tilt-ring .bub'), hb = host.querySelector('.tilt-h i'), vb = host.querySelector('.tilt-bar i');
-            if (tx) { tx.textContent = fmt(xv); ty.textContent = fmt(yv); tx.parentElement.classList.toggle('good', Math.abs(xv) <= 15); ty.parentElement.classList.toggle('good', Math.abs(yv) <= 15); tx.parentElement.classList.toggle('bad', fmt(xv) !== '****' && Math.abs(xv) > 15); ty.parentElement.classList.toggle('bad', fmt(yv) !== '****' && Math.abs(yv) > 15);
+            const tx = host.querySelector('.tx'), ty = host.querySelector('.ty'), b2 = host.querySelector('.ob-ring .bub'), hb = host.querySelector('.ob-h i'), vb = host.querySelector('.ob-v i');
+            if (tx) { tx.textContent = fmt(xv); ty.textContent = fmt(yv); tx.classList.toggle('good', Math.abs(xv) <= 15); ty.classList.toggle('good', Math.abs(yv) <= 15); tx.classList.toggle('bad', fmt(xv) !== '****' && Math.abs(xv) > 15); ty.classList.toggle('bad', fmt(yv) !== '****' && Math.abs(yv) > 15);
               const cl = v => Math.max(-30, Math.min(30, v / 10)); b2.style.transform = `translate(${cl(xv)}px, ${cl(-yv)}px)`; hb.style.transform = `translateX(${cl(xv)}px)`; vb.style.transform = `translateY(${cl(-yv)}px)`; }
           }
         }

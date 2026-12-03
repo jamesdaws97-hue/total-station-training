@@ -1,7 +1,7 @@
 /* Training content. Each step: id, keys (extra search words), title, do[], tip, warn, media[].
    media types: anim (equipment animation), flow (instrument screen walkthrough), live (footscrews driving the tilt screen). */
 window.CODES = [
-  { code: 'STN', name: 'Station (your setup points 0001, 0002…)', note: 'Use with Target: Prism -30' },
+  { code: 'STN', name: 'Station (your setup points 0001, 0002…)', note: 'Use with EDM set to Prism (-30)' },
   { code: 'W', name: 'Wall' },
   { code: 'WC', name: 'Wall corner' },
   { code: 'G', name: 'Glass' },
@@ -64,7 +64,7 @@ window.SECTIONS = [
       {
         id: 'power-on', keys: 'power on start', title: 'Turn it on',
         do: [
-          'Press the green power key on the keypad. The Sokkia screen shows “Starting…”.',
+          'Press the green power key on the keypad. It starts up on the Tilt screen.',
           'Once it has started, it opens the tilt screen so you can level.',
           'Check the instrument label (e.g. SA-TS-01) matches the one you’ve been booked out.'
         ],
@@ -122,8 +122,8 @@ window.SECTIONS = [
         do: [
           'Turn the instrument round 90°, then 180°. X and Y should stay within 15″ each time.',
           'If either goes over 15″, level again with the same steps.',
-          'When it’s level, tap BACK. You’re on the basic Sokkia screen.',
-          'Press PRG on the keypad to open MAGNET Field. It loads and opens the home screen.'
+          'When it’s level, press PRG on the keypad while you’re still on the Tilt screen.',
+          'It says “Executing program mode…”, then MAGNET Field loads and opens the home screen.'
         ],
         media: [{ type: 'flow', flow: 'level-check', label: 'Screen' }, { type: 'anim', scene: 'rotate90', label: 'Turn 90° check' }]
       }
@@ -189,7 +189,7 @@ window.SECTIONS = [
       {
         id: 'laser-on', keys: 'laser pointer light key red dot', title: 'Turn the laser pointer on',
         do: [
-          'On the MAGNET Field home screen, press and hold the light key (☀) on the keypad.',
+          'On the MAGNET Field home screen, press and hold the light key ☼ on the keypad (between ★ and the green power key).',
           'The laser pointer comes on. You’ll see a red dot where the telescope points.',
           'Press and hold the light key again to turn it off.'
         ],
@@ -201,7 +201,8 @@ window.SECTIONS = [
         id: 'job-new', keys: 'new job name', title: 'Create a new job',
         do: [
           'Home screen: tap Job, then New Job.',
-          'Tap the Name box, tap Clear, and type the job number and name (e.g. 12345 SAMPLE). Tap ✓.',
+          'The last job name is highlighted. Type the job number on the keypad (e.g. 12345). It replaces the old name.',
+          'Tap the Name box, type a space and the job name (e.g. SAMPLE), then tap the green ✓ on the keyboard.',
           'Tap the green ✓ at the top to create the job.',
           'When Import Status says “Import successfully finished”, tap Close. The job name shows at the top of the home screen.'
         ],
@@ -211,11 +212,11 @@ window.SECTIONS = [
         id: 'job-station', keys: 'setup backsight occupation add point coordinates stn', title: 'Set the station point',
         do: [
           'Home screen: tap Setup, then Backsight.',
-          'Tap the Occupation Point box, type the station number (0001) and tap ✓.',
-          'Under Backsight Point, tap the Point button so it changes to Azimuth (0°00′00″). Tap Next.',
-          '“Occupation point not found” means it’s a new point. Tap Next to add it.',
-          'In Add Point, set Code to STN and enter North, East and Elev. The example uses assumed values: 1000, 2000 and 500.',
-          'Tap the green ✓ to save the point.'
+          'Tap the Point box under Occupation Point, type the station number (0001) and tap the green ✓.',
+          'Under Backsight Point, tap the Point button so it changes to Azimuth (0°00′00″). Tap Next >>.',
+          '“Occupation point not found” means it’s a new point. Tap Close and Add Point opens.',
+          'In Add Point, tap Code, type STN and tap ✓. Tap North, East and Elev in turn. The number is highlighted, so just type over it (1000, 2000 and 500) and tap ✓ each time.',
+          'Tap the green ✓ at the top to save the point.'
         ],
         media: [{ type: 'flow', flow: 'job-station', label: 'Screen' }]
       },
@@ -226,7 +227,7 @@ window.SECTIONS = [
           'Turn the instrument so the telescope points roughly north. A phone compass is fine.',
           'Untick Meas Dist. There’s no prism to measure to on this first setup.',
           'Still pointing north? Tap Set.',
-          'Check the summary and tap ✓. You’re back on the home screen.'
+          'A summary shows while it saves, then it goes back to the home screen by itself.'
         ],
         tip: 'Azimuth 0°00′00″ means north. Pointing roughly north now keeps your survey the right way up on the plan.',
         media: [{ type: 'flow', flow: 'job-backsight', label: 'Screen' }]
@@ -253,9 +254,9 @@ window.SECTIONS = [
         id: 'shoot-prism', keys: 'topo prism -30 stn next station 0002', title: 'Shoot the prism for your next station',
         do: [
           'Home screen: tap Survey, then Topo.',
-          'Tap the Point box and type the next station number: 0002 (then 0003, 0004 and so on at each setup). Tap ✓.',
-          'Tap the Code box, type STN and tap ✓.',
-          'Check Target is set to Prism -30. Tap it and pick Prism (constant -30) if not.',
+          'Tap the Point box and type the next station number: 0002 (then 0003, 0004 and so on at each setup). Tap the green ✓.',
+          'Tap the Code box, type STN and tap the green ✓.',
+          'Tap EDM at the top and check Prism has the tick. The prism icon next to the height box shows -30.',
           'Sight the centre of the prism carefully and press ENT to measure.'
         ],
         warn: 'From now on don’t touch that prism tripod. The instrument goes into that same tribrach when you move.',
@@ -264,7 +265,7 @@ window.SECTIONS = [
       {
         id: 'shoot-detail', keys: 'reflectorless walls glass doors frame awning 1000 codes detail', title: 'Change to reflectorless and shoot the walls',
         do: [
-          'Tap Target and pick Reflectorless. You’re shooting the building now, not a prism.',
+          'Tap EDM at the top and pick Non-Prism. You’re shooting the building now, not a prism.',
           'Tap Point and start the detail at 1000 for station 0001 (2000 at 0002, 3000 at 0003, and so on).',
           'Tap Code and type the code for what you’re shooting: W for wall, G for glass and so on. Open the code list if you’re not sure.',
           'Aim at the spot and press ENT. The point number counts up by itself.',
@@ -304,8 +305,8 @@ window.SECTIONS = [
       {
         id: 'move-relevel', keys: 'tilt relevel 15 seconds 90', title: 'Re-check level at both ends',
         do: [
-          'In Topo tap ▶, then Tilt. Touch up the footscrews until X and Y are both within 15″.',
-          'Turn the instrument 90° and check again, then tap BACK.',
+          'In Sideshot, press ★ on the keypad. Remote Control Tilt opens. Touch up the footscrews until X and Y are both within 15″.',
+          'Turn the instrument 90° and check again, then tap the back arrow at the top right.',
           'At the prism, check the micro level and the tube bubble both ways (90° check), and turn the prism to face the instrument.'
         ],
         media: [{ type: 'flow', flow: 'move-relevel', label: 'Screen' }, { type: 'anim', scene: 'prismCheck', label: 'Prism bubble check' }]
@@ -319,11 +320,11 @@ window.SECTIONS = [
       {
         id: 'site-backsight', keys: 'setup backsight occupation 0002 0001 hi', title: 'Set up on the new station',
         do: [
-          'In Topo tap ▶, then Setup, then Backsight.',
-          'Tap the Occupation Point box, Clear it, type the station you’re on now (0002) and tap ✓.',
+          'In Sideshot tap the red ▶, then Setup, then Backsight.',
+          'Tap the Point box under Occupation Point. Tap ⌫ to delete the last digit and type 2 so it reads 0002 (the station you’re on now). Tap the green ✓.',
           'If the button under Backsight Point says Azimuth, tap it so it says Point.',
-          'Tap the Backsight Point box, type where you came from (0001) and tap ✓.',
-          'Check HI and Ht, then tap Next.'
+          'Tap the Point box under Backsight Point, type where you came from (0001) and tap the green ✓.',
+          'Check HI, the target height and the prism icon (-30), then tap Next >>.'
         ],
         tip: 'The example screens use 0.000 for HI and target height. Use the heights your job needs, and ask your PM if you’re not sure.',
         media: [{ type: 'flow', flow: 'site-backsight', label: 'Screen' }]
@@ -335,7 +336,7 @@ window.SECTIONS = [
           'Use the laser pointer if you’re struggling to find it. The red dot shows on the prism.',
           'Put the crosshair on the centre of the prism.'
         ],
-        tip: 'Hold the light key on the home screen to turn the laser on (see step “Turn the laser pointer on”).',
+        tip: 'Hold the light key ☼ to turn the laser on (see step “Turn the laser pointer on”).',
         warn: 'Never point the laser at anyone’s eyes.',
         media: [{ type: 'anim', scene: 'reticleLaser', label: 'Animation' }]
       },
@@ -343,19 +344,19 @@ window.SECTIONS = [
         id: 'site-check', keys: 'tolerance error check dnorth deast delev 5mm', title: 'Measure, check the errors, then Set',
         do: [
           'Tick Meas Dist so it measures to the backsight, not just the angle.',
-          'Sight the prism on 0001 and tap Check.',
-          'Read dEast, dNorth and dElev. Each must be 0.005 m (5 mm) or less, plus or minus.',
-          'All within 5 mm: tap ✕ to close the results, then tap Set.',
-          'Any over 5 mm: don’t Set. Work through the list below and Check again.'
+          'Sight the centre of the prism on 0001 and tap Set.',
+          'The results list opens. Tap ▼ on the scroll bar to get down to dNorth, dEast and dElev.',
+          'Each must be 0.005 m (5 mm) or less, plus or minus. All within 5 mm: tap ✕ to close and carry on.',
+          'Any over 5 mm: stop and call your PM. Don’t carry on shooting.'
         ],
-        warn: 'Over 5 mm usually means: wrong point number, wrong HI or target height, a tripod bumped during the move, the wrong target type (should be Prism -30), or not level. Fix it and Check again. If you still can’t get it, call your PM.',
+        warn: 'Over 5 mm on dNorth, dEast or dElev: stop and call your PM before you do anything else.',
         media: [{ type: 'flow', flow: 'site-check', label: 'Screen' }]
       },
       {
         id: 'site-carry', keys: 'next station 0003 2000 reflectorless carry on', title: 'Shoot the next prism, then the walls',
         do: [
-          'Same pattern as the first station. Shoot the prism for the next station first: Point 0003, Code STN, Target Prism -30, ENT.',
-          'Then change Target to Reflectorless and start the detail at 2000 (3000 at 0003, and so on).',
+          'Same pattern as the first station. Shoot the prism for the next station first: Point 0003, Code STN, EDM set to Prism (-30), press ENT.',
+          'Then tap EDM, pick Non-Prism, and start the detail at 2000 (3000 at 0003, and so on).',
           'Shoot walls, corners, glass, frames, doors and awnings with the right codes.',
           'To move again, go back to “Unlock and lift the instrument”.'
         ],
