@@ -1,12 +1,22 @@
-/* Training content. Each step: id, title, do[] (instructions), tip, warn,
-   media: [{type:'anim'|'screen', ...}]: first item shows by default. */
+/* Training content. Each step: id, keys (extra search words), title, do[], tip, warn, media[].
+   media types: anim (equipment animation), flow (instrument screen walkthrough), live (footscrews driving the tilt screen). */
+window.CODES = [
+  { code: 'STN', name: 'Station (your setup points 0001, 0002…)', note: 'Use with Target: Prism -30' },
+  { code: 'W', name: 'Wall' },
+  { code: 'WC', name: 'Wall corner' },
+  { code: 'G', name: 'Glass' },
+  { code: 'FR', name: 'Frame' },
+  { code: 'A', name: 'Awning' }
+];
+window.CODES_NOTE = 'Check with your PM for any codes not on this list.';
+
 window.SECTIONS = [
   {
     id: 'legs', title: 'Set up the tripod legs',
-    summary: 'Get a stable, roughly level tripod head before the instrument goes on.',
+    summary: 'A stable, roughly level tripod head before the instrument goes on.',
     steps: [
       {
-        id: 'legs-open', keys: 'tripod height clamp', title: 'Open the tripod and set the height',
+        id: 'legs-open', keys: 'tripod height clamp knob leica', title: 'Open the tripod and set the height',
         do: [
           'Stand the tripod up with the legs still together and take the cover off the tripod head.',
           'Undo the red clamp knob on each leg and slide the lower leg out until the head is about chin height.',
@@ -21,11 +31,11 @@ window.SECTIONS = [
           'Spread the legs evenly, about a metre apart at the feet.',
           'Adjust leg lengths until the tripod head looks level by eye.'
         ],
-        tip: 'A level head now means less winding of footscrews later. If a footscrew runs out of thread, your tripod head was too far off level.',
+        tip: 'A level head now means less winding of footscrews later. If a footscrew runs out of thread, the tripod head was too far off level.',
         media: [{ type: 'anim', scene: 'tripodSpread', label: 'Animation' }]
       },
       {
-        id: 'legs-tread', title: 'Push the feet in and check clamps',
+        id: 'legs-tread', keys: 'shoe spike feet', title: 'Push the feet in and check the clamps',
         do: [
           'Stand on the step of each metal shoe to push the spike firmly into the ground.',
           'On hard floors, make sure the feet can’t slide outward.',
@@ -41,7 +51,7 @@ window.SECTIONS = [
     summary: 'Sit the instrument on the tripod, secure it and turn it on.',
     steps: [
       {
-        id: 'mount-on', keys: 'safety fixing screw', title: 'Mount the total station',
+        id: 'mount-on', keys: 'fixing screw safety', title: 'Mount the total station',
         do: [
           'Lift the instrument out of the case by the carry handle.',
           'Sit it centrally on the tripod head and keep one hand on the handle.',
@@ -52,7 +62,7 @@ window.SECTIONS = [
         media: [{ type: 'anim', scene: 'mount', label: 'Animation' }]
       },
       {
-        id: 'power-on', title: 'Turn it on',
+        id: 'power-on', keys: 'power on start', title: 'Turn it on',
         do: [
           'Press the green power key on the keypad. The Sokkia screen shows “Starting…”.',
           'Once it has started, it opens the tilt screen so you can level.',
@@ -64,10 +74,10 @@ window.SECTIONS = [
   },
   {
     id: 'level', title: 'Level the total station',
-    summary: 'Rough level with the legs, then fine level with the three footscrews.',
+    summary: 'Rough level with the legs, then fine level with the footscrews to within 15″.',
     steps: [
       {
-        id: 'level-legs', title: 'Rough level with the legs',
+        id: 'level-legs', keys: 'circular bubble rough', title: 'Rough level with the legs',
         do: [
           'Look at the circular bubble on the tribrach.',
           'Undo one red clamp knob at a time and lengthen or shorten that leg to walk the bubble toward the centre.',
@@ -77,17 +87,17 @@ window.SECTIONS = [
         media: [{ type: 'anim', scene: 'legLevel', label: 'Animation' }]
       },
       {
-        id: 'level-two', keys: 'footscrew thumbs bubble', title: 'Footscrews 1 and 2: equal and opposite',
+        id: 'level-two', keys: 'footscrew thumbs bubble left thumb', title: 'Footscrews 1 and 2: equal and opposite',
         do: [
           'Stand at the front footscrew (screw 3). Turn the instrument so the screen faces you and sits parallel to screws 1 and 2, the two at the back.',
           'Turn screws 1 and 2 at the same time, by the same amount, in opposite directions. Thumbs both go in or both go out.',
           'Keep going until the bubble is centred left to right.'
         ],
-        tip: 'Thumbs in together or thumbs out together. The bubble follows your left thumb.',
+        tip: 'The bubble follows your left thumb.',
         media: [{ type: 'anim', scene: 'levelTwo', label: 'Animation' }]
       },
       {
-        id: 'level-three', keys: 'footscrew bubble', title: 'Footscrew 3 on its own',
+        id: 'level-three', keys: 'footscrew front', title: 'Footscrew 3 on its own',
         do: [
           'Leave screws 1 and 2 alone.',
           'Turn only footscrew 3, the front one in front of you, to move the bubble toward or away from you.',
@@ -96,7 +106,7 @@ window.SECTIONS = [
         media: [{ type: 'anim', scene: 'levelThree', label: 'Animation' }]
       },
       {
-        id: 'level-tilt', keys: 'electronic bubble footscrew', title: 'Fine level on the tilt screen',
+        id: 'level-tilt', keys: 'electronic tilt 15 seconds x y', title: 'Fine level on the tilt screen',
         do: [
           'Watch the electronic tilt screen. X and Y show “****” while it’s still out of range.',
           'Screws 1 and 2, thumbs in or out together: this moves X.',
@@ -108,31 +118,32 @@ window.SECTIONS = [
         media: [{ type: 'live', label: 'Footscrews and screen' }, { type: 'anim', scene: 'levelTwo', label: 'Footscrews only' }]
       },
       {
-        id: 'level-check', title: 'Check it and open MAGNET Field',
+        id: 'level-check', keys: '90 degrees rotate prg magnet field open', title: 'Turn it 90° to check, then open MAGNET Field',
         do: [
-          'Turn the instrument round 90° and 180°. X and Y should stay within 15″.',
-          'If they drift, level again with the same steps.',
-          'When it’s level, tap BACK. MAGNET Field loads and opens the home screen.'
+          'Turn the instrument round 90°, then 180°. X and Y should stay within 15″ each time.',
+          'If either goes over 15″, level again with the same steps.',
+          'When it’s level, tap BACK. You’re on the basic Sokkia screen.',
+          'Press PRG on the keypad to open MAGNET Field. It loads and opens the home screen.'
         ],
-        media: [{ type: 'flow', flow: 'level-check', label: 'Screen' }]
+        media: [{ type: 'flow', flow: 'level-check', label: 'Screen' }, { type: 'anim', scene: 'rotate90', label: 'Turn 90° check' }]
       }
     ]
   },
   {
     id: 'prism', title: 'Set up the prism',
-    summary: 'Same tripod and levelling routine, using the micro level on the prism tribrach.',
+    summary: 'Same tripod and levelling routine, then check the prism’s own bubble both ways.',
     steps: [
       {
-        id: 'prism-tripod', title: 'Set the prism tripod',
+        id: 'prism-tripod', keys: 'prism tripod', title: 'Set the prism tripod',
         do: [
           'Set up the prism tripod exactly like the instrument: chin height, legs spread, head level by eye.',
-          'Tread the feet in and check the clamps.',
+          'Stand on each shoe to push it in and check the red clamp knobs.',
           'Mount the tribrach and do up the centre fixing screw.'
         ],
         media: [{ type: 'anim', scene: 'tripodSpread', label: 'Animation' }]
       },
       {
-        id: 'prism-seat', title: 'Seat the prism and lock it',
+        id: 'prism-seat', keys: 'lock lever tribrach', title: 'Seat the prism and lock it',
         do: [
           'Line up the prism carrier’s three lugs with the holes in the tribrach and drop it in.',
           'Turn the tribrach locking lever round to lock.',
@@ -141,48 +152,66 @@ window.SECTIONS = [
         media: [{ type: 'anim', scene: 'prismSeat', label: 'Animation' }]
       },
       {
-        id: 'prism-level', keys: 'micro level bubble footscrew prism', title: 'Level with the prism micro level',
+        id: 'prism-level', keys: 'micro level circular bubble footscrew prism', title: 'Level with the micro level',
         do: [
           'Look at the micro level (the small circular bubble) on the prism tribrach.',
-          'Footscrews 1 and 2 equal and opposite to centre the bubble side to side.',
-          'Then footscrew 3 on its own to centre it front to back.',
-          'Repeat until the bubble sits in the middle of the ring.'
+          'Stand at screw 3. Screws 1 and 2, thumbs in or out together, to centre it side to side.',
+          'Then screw 3 on its own to centre it front to back.'
         ],
-        tip: 'Same rule as the instrument: thumbs in or out together on 1 and 2, and the bubble follows your left thumb.',
+        tip: 'Same rule as the instrument: the bubble follows your left thumb.',
         media: [{ type: 'anim', scene: 'prismLevel', label: 'Animation' }]
       },
       {
-        id: 'prism-aim', title: 'Point the prism at the instrument',
+        id: 'prism-check', keys: 'horizontal tube bubble 90 degrees prism check', title: 'Check the prism bubble, turn 90° and check again',
+        do: [
+          'Turn the prism so its horizontal (tube) bubble lines up with screws 1 and 2. Centre it with screws 1 and 2, thumbs in or out together.',
+          'Turn the prism 90° so the bubble points at screw 3. Centre it with screw 3 only.',
+          'Turn it back 90°. If the bubble has moved, repeat until it stays centred both ways.'
+        ],
+        tip: 'Checking both ways is what tells you it’s really level. One direction on its own can look fine and still be out.',
+        media: [{ type: 'anim', scene: 'prismCheck', label: 'Animation' }]
+      },
+      {
+        id: 'prism-aim', keys: 'sight prism face', title: 'Point the prism at the instrument',
         do: [
           'Turn the prism to face the total station.',
           'Look along the sight on top of the prism and line it up on the instrument’s telescope.',
           'Tilt the prism so its face is square to the instrument, then nip up the knob.'
         ],
-        media: [
-          { type: 'anim', scene: 'prismAim', label: 'Animation' }
-        ]
+        media: [{ type: 'anim', scene: 'prismAim', label: 'Animation' }]
       }
     ]
   },
   {
     id: 'job', title: 'Start the job in MAGNET Field',
-    summary: 'Create the job, set your station and backsight.',
+    summary: 'Laser on, create the job, set your station and point roughly north.',
     steps: [
       {
-        id: 'job-new', title: 'Create a new job',
+        id: 'laser-on', keys: 'laser pointer light key red dot', title: 'Turn the laser pointer on',
+        do: [
+          'On the MAGNET Field home screen, press and hold the light key (☀) on the keypad.',
+          'The laser pointer comes on. You’ll see a red dot where the telescope points.',
+          'Press and hold the light key again to turn it off.'
+        ],
+        tip: 'The red dot makes it much easier to find the prism, especially indoors or in poor light.',
+        warn: 'The laser is Class 3R (see the yellow label). Never point it at anyone’s eyes.',
+        media: [{ type: 'flow', flow: 'laser-on', label: 'Screen' }]
+      },
+      {
+        id: 'job-new', keys: 'new job name', title: 'Create a new job',
         do: [
           'Home screen: tap Job, then New Job.',
-          'Tap the Name box, tap Clear, and type the job number and name (e.g. 95248 SAMPLE). Tap ✓.',
+          'Tap the Name box, tap Clear, and type the job number and name (e.g. 12345 SAMPLE). Tap ✓.',
           'Tap the green ✓ at the top to create the job.',
           'When Import Status says “Import successfully finished”, tap Close. The job name shows at the top of the home screen.'
         ],
         media: [{ type: 'flow', flow: 'job-new', label: 'Screen' }]
       },
       {
-        id: 'job-station', title: 'Set the station point',
+        id: 'job-station', keys: 'setup backsight occupation add point coordinates stn', title: 'Set the station point',
         do: [
           'Home screen: tap Setup, then Backsight.',
-          'Tap the Occupation Point box, type the station number (e.g. 0001) and tap ✓.',
+          'Tap the Occupation Point box, type the station number (0001) and tap ✓.',
           'Under Backsight Point, tap the Point button so it changes to Azimuth (0°00′00″). Tap Next.',
           '“Occupation point not found” means it’s a new point. Tap Next to add it.',
           'In Add Point, set Code to STN and enter North, East and Elev. The example uses assumed values: 1000, 2000 and 500.',
@@ -191,61 +220,58 @@ window.SECTIONS = [
         media: [{ type: 'flow', flow: 'job-station', label: 'Screen' }]
       },
       {
-        id: 'job-backsight', keys: 'azimuth', title: 'Set the first backsight',
+        id: 'job-backsight', keys: 'north azimuth set meas dist untick', title: 'Point roughly north and Set',
         do: [
           'On Backsight: Normal, check Occ is 0001 and Azimuth is 0°00′00″.',
-          'Sight your backsight direction and tap Set.',
-          'Check the summary (occupation point, azimuth, HA) and tap ✓. You’re back on the home screen.'
+          'Turn the instrument so the telescope points roughly north. A phone compass is fine.',
+          'Untick Meas Dist. There’s no prism to measure to on this first setup.',
+          'Still pointing north? Tap Set.',
+          'Check the summary and tap ✓. You’re back on the home screen.'
         ],
-        tip: 'Starting on an assumed grid with a 0° azimuth is fine for a simple job. Every later setup uses a real backsight to a point you measured.',
+        tip: 'Azimuth 0°00′00″ means north. Pointing roughly north now keeps your survey the right way up on the plan.',
         media: [{ type: 'flow', flow: 'job-backsight', label: 'Screen' }]
       }
     ]
   },
   {
     id: 'shoot', title: 'Sight and measure',
-    summary: 'Focus properly, then take shots in Topo.',
+    summary: 'Shoot the next station prism first, then the walls reflectorless.',
     steps: [
       {
-        id: 'shoot-focus', keys: 'parallax focus eyepiece safety', title: 'Focus the crosshairs, then the prism',
+        id: 'shoot-focus', keys: 'parallax focus eyepiece crosshair safety sun', title: 'Focus the crosshairs, then the prism',
         do: [
           'Point the telescope at a bright, plain background (a wall or light sky) and turn the eyepiece ring until the crosshairs are sharp and black.',
-          'Use the sight on top of the telescope to point roughly at the prism.',
+          'Use the sight on top of the telescope, or the laser dot, to point roughly at the prism.',
           'Turn the focusing ring until the prism is sharp.',
           'Use the fine motion knobs to put the crosshair on the centre of the prism.'
         ],
         tip: 'Move your eye slightly. If the crosshair seems to slide across the prism, refocus. That’s parallax.',
         warn: 'Never point the telescope at the sun.',
-        media: [
-          { type: 'anim', scene: 'reticle', label: 'Animation' }
-        ]
+        media: [{ type: 'anim', scene: 'reticle', label: 'Animation' }]
       },
       {
-        id: 'shoot-topo', title: 'Open Topo',
+        id: 'shoot-prism', keys: 'topo prism -30 stn next station 0002', title: 'Shoot the prism for your next station',
         do: [
           'Home screen: tap Survey, then Topo.',
-          'The Sideshot - Direct screen opens with Point, Code and target height (Ht).'
+          'Tap the Point box and type the next station number: 0002 (then 0003, 0004 and so on at each setup). Tap ✓.',
+          'Tap the Code box, type STN and tap ✓.',
+          'Check Target is set to Prism -30. Tap it and pick Prism (constant -30) if not.',
+          'Sight the centre of the prism carefully and press ENT to measure.'
         ],
-        media: [{ type: 'flow', flow: 'shoot-topo', label: 'Screen' }]
+        warn: 'From now on don’t touch that prism tripod. The instrument goes into that same tribrach when you move.',
+        media: [{ type: 'flow', flow: 'shoot-prism', label: 'Screen' }, { type: 'anim', scene: 'leapfrog', label: 'Where it fits' }]
       },
       {
-        id: 'shoot-measure', title: 'Name, code and measure a point',
+        id: 'shoot-detail', keys: 'reflectorless walls glass doors frame awning 1000 codes detail', title: 'Change to reflectorless and shoot the walls',
         do: [
-          'Tap the Point box to change the point number if you need to. It counts up by itself after each shot.',
-          'Tap the Code box and type the code (e.g. W for wall, STN for a station). Tap ✓.',
-          'Check the target height matches the prism you’re shooting, sight the prism and press ENT to measure.'
+          'Tap Target and pick Reflectorless. You’re shooting the building now, not a prism.',
+          'Tap Point and start the detail at 1000 for station 0001 (2000 at 0002, 3000 at 0003, and so on).',
+          'Tap Code and type the code for what you’re shooting: W for wall, G for glass and so on. Open the code list if you’re not sure.',
+          'Aim at the spot and press ENT. The point number counts up by itself.',
+          'Work your way round: walls, wall corners, glass, frames, doors, awnings. Change the code every time the thing you’re shooting changes.'
         ],
-        media: [{ type: 'flow', flow: 'shoot-measure', label: 'Screen' }]
-      },
-      {
-        id: 'shoot-next', title: 'Shoot your next station',
-        do: [
-          'Before you move, shoot the prism sitting where your next setup will go.',
-          'Tap Point and type the next station number (e.g. 0002). Tap Code and type STN.',
-          'Sight the centre of the prism carefully and press ENT. This point becomes your next occupation point.'
-        ],
-        warn: 'Don’t touch the prism tripod after you’ve shot it. The instrument goes into that same tribrach.',
-        media: [{ type: 'flow', flow: 'shoot-next', label: 'Screen' }, { type: 'anim', scene: 'leapfrog', label: 'Animation' }]
+        tip: 'Starting each station at 1000, 2000, 3000 means you can tell straight away which setup a point came from.',
+        media: [{ type: 'flow', flow: 'shoot-detail', label: 'Screen' }]
       }
     ]
   },
@@ -254,57 +280,44 @@ window.SECTIONS = [
     summary: 'Swap instrument and prism between tribrachs so neither point moves.',
     steps: [
       {
-        id: 'move-plan', keys: 'leapfrog swap tribrach forced centring', title: 'How the move works',
-        do: [
-          'The tripods and tribrachs stay exactly where they are.',
-          'The instrument moves into the prism’s tribrach (new station 0002).',
-          'The prism moves into the instrument’s old tribrach (backsight 0001).'
-        ],
-        tip: 'Because the tribrachs don’t move, the point you just shot is exactly where the instrument now sits.',
-        media: [{ type: 'anim', scene: 'leapfrog', label: 'Animation' }]
-      },
-      {
-        id: 'move-unlock', keys: 'tribrach lever lift', title: 'Unlock and lift the instrument',
+        id: 'move-unlock', keys: 'tribrach lever lift unlock', title: 'Unlock and lift the instrument',
         do: [
           'Leave it on in Topo. The tilt screen pops up when you lift it. That’s normal.',
           'Hold the carry handle, then turn the tribrach locking lever to unlock.',
           'Lift the instrument straight up. Leave the tribrach on the tripod.'
         ],
         warn: 'Always hold the handle before you unlock the lever.',
-        media: [
-          { type: 'anim', scene: 'unlock', label: 'Animation' }
-        ]
+        media: [{ type: 'anim', scene: 'unlock', label: 'Animation' }]
       },
       {
-        id: 'move-swap', keys: 'leapfrog tribrach', title: 'Swap the prism and instrument',
+        id: 'move-swap', keys: 'leapfrog swap tribrach forced centring move', title: 'Swap the prism and instrument',
         do: [
-          'Carry the instrument by the handle to the prism tripod.',
+          'The tripods and tribrachs stay exactly where they are. Only the instrument and prism swap.',
+          'Carry the instrument by the handle to the prism tripod (your new station, 0002).',
           'Unlock and lift the prism out of that tribrach.',
           'Drop the instrument into the tribrach and lock the lever. Keep hold of the handle until it’s locked, then give it a gentle lift to check.',
-          'Take the prism back and lock it into the tribrach you just left.'
+          'Take the prism back and lock it into the tribrach you just left (0001). That’s your backsight now.'
         ],
-        media: [
-          { type: 'anim', scene: 'leapfrog', label: 'Animation' }
-        ]
+        tip: 'Because the tribrachs don’t move, the point you shot is exactly where the instrument now sits.',
+        media: [{ type: 'anim', scene: 'leapfrog', label: 'Animation' }]
       },
       {
-        id: 'move-relevel', title: 'Re-check level at both ends',
+        id: 'move-relevel', keys: 'tilt relevel 15 seconds 90', title: 'Re-check level at both ends',
         do: [
-          'In Topo tap ▶, then Tilt. Touch up the footscrews until X and Y are both within 15″, then tap BACK.',
-          'Check the micro level on the prism tribrach and touch it up.',
-          'Turn the prism to face the instrument.'
+          'In Topo tap ▶, then Tilt. Touch up the footscrews until X and Y are both within 15″.',
+          'Turn the instrument 90° and check again, then tap BACK.',
+          'At the prism, check the micro level and the tube bubble both ways (90° check), and turn the prism to face the instrument.'
         ],
-        tip: 'You can open the tilt screen from Topo: tap ▶ (menu), then Tilt.',
-        media: [{ type: 'flow', flow: 'move-relevel', label: 'Screen' }, { type: 'anim', scene: 'prismLevel', label: 'Prism level' }]
+        media: [{ type: 'flow', flow: 'move-relevel', label: 'Screen' }, { type: 'anim', scene: 'prismCheck', label: 'Prism bubble check' }]
       }
     ]
   },
   {
     id: 'site', title: 'New setup and site checks',
-    summary: 'Backsight to the point you came from and check the errors before you carry on.',
+    summary: 'Backsight to where you came from and check dEast, dNorth and dElev are within 5 mm.',
     steps: [
       {
-        id: 'site-backsight', keys: 'HI height instrument target', title: 'Set up on the new station',
+        id: 'site-backsight', keys: 'setup backsight occupation 0002 0001 hi', title: 'Set up on the new station',
         do: [
           'In Topo tap ▶, then Setup, then Backsight.',
           'Tap the Occupation Point box, Clear it, type the station you’re on now (0002) and tap ✓.',
@@ -316,35 +329,35 @@ window.SECTIONS = [
         media: [{ type: 'flow', flow: 'site-backsight', label: 'Screen' }]
       },
       {
-        id: 'site-sight', keys: 'laser safety', title: 'Sight the backsight prism',
+        id: 'site-sight', keys: 'laser find prism backsight', title: 'Sight the backsight prism',
         do: [
           'Turn to the prism at 0001 and focus on it.',
-          'Turn the laser pointer on if you’re struggling to find it. The red dot shows on the prism.',
+          'Use the laser pointer if you’re struggling to find it. The red dot shows on the prism.',
           'Put the crosshair on the centre of the prism.'
         ],
-        tip: 'The laser pointer is handy indoors or in poor light. Turn it off once you’re on the prism.',
-        warn: 'The laser is Class 3R (see the yellow label). Never point it at anyone’s eyes.',
-        media: [
-          { type: 'anim', scene: 'reticleLaser', label: 'Animation' }
-        ]
+        tip: 'Hold the light key on the home screen to turn the laser on (see step “Turn the laser pointer on”).',
+        warn: 'Never point the laser at anyone’s eyes.',
+        media: [{ type: 'anim', scene: 'reticleLaser', label: 'Animation' }]
       },
       {
-        id: 'site-check', keys: 'tolerance error check backsight', title: 'Measure, check the errors, then Set',
+        id: 'site-check', keys: 'tolerance error check dnorth deast delev 5mm', title: 'Measure, check the errors, then Set',
         do: [
           'Tick Meas Dist so it measures to the backsight, not just the angle.',
-          'Sight the prism on 0001 and tap Check. MAGNET compares what it measured with the stored point.',
-          'Read the HD Error (horizontal) and VD Error (vertical).',
-          'If they’re within your job tolerance, tap ✕ to close the results, then tap Set. If not, don’t Set. Work through the list below.'
+          'Sight the prism on 0001 and tap Check.',
+          'Read dEast, dNorth and dElev. Each must be 0.005 m (5 mm) or less, plus or minus.',
+          'All within 5 mm: tap ✕ to close the results, then tap Set.',
+          'Any over 5 mm: don’t Set. Work through the list below and Check again.'
         ],
-        warn: 'Big errors usually mean: wrong point number, wrong HI or target height, a tripod bumped during the move, or not level. Fix it and Check again. The numbers on the example screen are not a pass mark. Ask your PM for the tolerance on your job.',
+        warn: 'Over 5 mm usually means: wrong point number, wrong HI or target height, a tripod bumped during the move, the wrong target type (should be Prism -30), or not level. Fix it and Check again. If you still can’t get it, call your PM.',
         media: [{ type: 'flow', flow: 'site-check', label: 'Screen' }]
       },
       {
-        id: 'site-carry', title: 'Carry on surveying',
+        id: 'site-carry', keys: 'next station 0003 2000 reflectorless carry on', title: 'Shoot the next prism, then the walls',
         do: [
-          'After Set, you’re back in Sideshot - Direct on the new station.',
-          'Keep shooting: check the point number, code and target height each time, then press ENT.',
-          'To move again, go back to “Shoot your next station”.'
+          'Same pattern as the first station. Shoot the prism for the next station first: Point 0003, Code STN, Target Prism -30, ENT.',
+          'Then change Target to Reflectorless and start the detail at 2000 (3000 at 0003, and so on).',
+          'Shoot walls, corners, glass, frames, doors and awnings with the right codes.',
+          'To move again, go back to “Unlock and lift the instrument”.'
         ],
         media: [{ type: 'flow', flow: 'site-carry', label: 'Screen' }]
       }

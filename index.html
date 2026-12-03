@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body class="is-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +19,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#"><img src="logo.png" alt=""><span><b>Realserve</b><small>Total station training</small></span></a>
+  <button id="mCodes" class="m-codes">Codes</button>
 </header>
 
 <div class="shell">
@@ -26,7 +27,7 @@
     <a class="brand" href="#"><img src="logo.png" alt=""><span><b>Realserve</b><small>Total station training</small></span></a>
     <div class="search">
       <label for="q">Find a step</label>
-      <input id="q" type="search" placeholder="Find a step, e.g. footscrew" autocomplete="off">
+      <input id="q" type="search" placeholder="Search steps, tips or codes" autocomplete="off">
     </div>
     <p id="noresults" class="noresults" hidden>No steps match. Try one word, like “level” or “prism”.</p>
     <nav id="index"></nav>
@@ -40,14 +41,17 @@
 <nav class="controls" aria-label="Step controls">
   <span id="pos" class="pos"></span>
   <button id="prev" class="cbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg><span class="lbl">Back</span></button>
-  <button id="play" class="cbtn play" aria-pressed="false"><span class="ico"></span><span class="lbl">Play</span></button>
+  <button id="play" class="cbtn play" aria-pressed="false" title="Play every step and move on by itself"><span class="ico"></span><span class="lbl">Play all</span></button>
   <button id="next" class="cbtn next"><span class="lbl">Next</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+  <span id="playState" class="sr" aria-live="polite"></span>
 </nav>
 
-<script src="steps.js?v=4"></script>
-<script src="screens.js?v=4"></script>
-<script src="flows.js?v=4"></script>
-<script src="anims.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<dialog id="codeDlg" class="dlg" aria-label="Code list"><div class="dlg-head"><h2>Code list</h2><button class="dlg-x" aria-label="Close code list">✕</button></div><div class="dlg-body"></div></dialog>
+
+<script src="steps.js?v=5"></script>
+<script src="screens.js?v=5"></script>
+<script src="flows.js?v=5"></script>
+<script src="anims.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
