@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Total station training | Realserve</title>
+<meta name="description" content="Realserve field training: set up, level and move a total station, step by step.">
+<meta name="theme-color" content="#0b0e23">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mtop">
+  <button id="menuBtn" class="menu-btn" aria-controls="side" aria-expanded="false" aria-label="Steps and search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="#"><img src="logo.png" alt=""><span><b>Realserve</b><small>Total station training</small></span></a>
+</header>
+
+<div class="shell">
+  <aside id="side" class="side" aria-label="All steps">
+    <a class="brand" href="#"><img src="logo.png" alt=""><span><b>Realserve</b><small>Total station training</small></span></a>
+    <div class="search">
+      <label for="q">Find a step</label>
+      <input id="q" type="search" placeholder="Find a step, e.g. footscrew" autocomplete="off">
+    </div>
+    <p id="noresults" class="noresults" hidden>No steps match. Try one word, like “level” or “prism”.</p>
+    <nav id="index"></nav>
+    <div class="side-foot"><kbd>←</kbd> <kbd>→</kbd> back and next, <kbd>Space</kbd> play, <kbd>/</kbd> search</div>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+
+<nav class="controls" aria-label="Step controls">
+  <span id="pos" class="pos"></span>
+  <button id="prev" class="cbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg><span class="lbl">Back</span></button>
+  <button id="play" class="cbtn play" aria-pressed="false"><span class="ico"></span><span class="lbl">Play</span></button>
+  <button id="next" class="cbtn next"><span class="lbl">Next</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+</nav>
+
+<script src="steps.js"></script>
+<script src="screens.js"></script>
+<script src="anims.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
