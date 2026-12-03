@@ -9,8 +9,8 @@ window.SECTIONS = [
         id: 'legs-open', keys: 'tripod height clamp', title: 'Open the tripod and set the height',
         do: [
           'Stand the tripod up with the legs still together and take the cover off the tripod head.',
-          'Undo the leg clamps and slide each leg out until the head is about chin height.',
-          'Tighten each clamp once the leg is at length.'
+          'Undo the red clamp knob on each leg and slide the lower leg out until the head is about chin height.',
+          'Tighten each red clamp knob once the leg is at length.'
         ],
         tip: 'Chin height means you can look through the eyepiece without bending over, and the legs end up spread at a stable angle.',
         media: [{ type: 'anim', scene: 'tripodExtend', label: 'Animation' }]
@@ -27,9 +27,9 @@ window.SECTIONS = [
       {
         id: 'legs-tread', title: 'Push the feet in and check clamps',
         do: [
-          'Tread each foot firmly into the ground using the step on the leg.',
+          'Stand on the step of each metal shoe to push the spike firmly into the ground.',
           'On hard floors, make sure the feet can’t slide outward.',
-          'Check all three leg clamps are tight before going any further.'
+          'Check all three red clamp knobs are tight before going any further.'
         ],
         warn: 'Never leave the tripod with a loose clamp. A collapsing leg will drop the instrument.',
         media: [{ type: 'anim', scene: 'tripodTread', label: 'Animation' }]
@@ -54,13 +54,11 @@ window.SECTIONS = [
       {
         id: 'power-on', title: 'Turn it on',
         do: [
-          'Press the power key. The Sokkia screen shows “Starting…”.',
+          'Press the green power key on the keypad. The Sokkia screen shows “Starting…”.',
           'Once it has started, it opens the tilt screen so you can level.',
           'Check the instrument label (e.g. SA-TS-01) matches the one you’ve been booked out.'
         ],
-        media: [
-          { type: 'screen', screens: ['boot', 'tilt-out'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'power-on', label: 'Screen' }]
       }
     ]
   },
@@ -72,7 +70,7 @@ window.SECTIONS = [
         id: 'level-legs', title: 'Rough level with the legs',
         do: [
           'Look at the circular bubble on the tribrach.',
-          'Lengthen or shorten one leg at a time to walk the bubble toward the centre.',
+          'Undo one red clamp knob at a time and lengthen or shorten that leg to walk the bubble toward the centre.',
           'Get it inside the circle, or close to it. The footscrews do the rest.'
         ],
         tip: 'The bubble always runs to the high side. If it sits toward a leg, that side is high, so shorten that leg a little (or lengthen the opposite one).',
@@ -81,7 +79,7 @@ window.SECTIONS = [
       {
         id: 'level-two', keys: 'footscrew thumbs bubble', title: 'Footscrews 1 and 2: equal and opposite',
         do: [
-          'Turn the instrument so the screen is parallel to footscrews 1 and 2, and stand facing them. Screw 3 is the one furthest from you.',
+          'Stand at the front footscrew (screw 3). Turn the instrument so the screen faces you and sits parallel to screws 1 and 2, the two at the back.',
           'Turn screws 1 and 2 at the same time, by the same amount, in opposite directions. Thumbs both go in or both go out.',
           'Keep going until the bubble is centred left to right.'
         ],
@@ -92,7 +90,7 @@ window.SECTIONS = [
         id: 'level-three', keys: 'footscrew bubble', title: 'Footscrew 3 on its own',
         do: [
           'Leave screws 1 and 2 alone.',
-          'Turn only footscrew 3 (the one furthest from you) to move the bubble toward or away from you.',
+          'Turn only footscrew 3, the front one in front of you, to move the bubble toward or away from you.',
           'Stop when the bubble is in the centre.'
         ],
         media: [{ type: 'anim', scene: 'levelThree', label: 'Animation' }]
@@ -101,25 +99,21 @@ window.SECTIONS = [
         id: 'level-tilt', keys: 'electronic bubble footscrew', title: 'Fine level on the tilt screen',
         do: [
           'Watch the electronic tilt screen. X and Y show “****” while it’s still out of range.',
-          'Repeat the same moves: screws 1 and 2 equal and opposite for one axis, screw 3 for the other.',
-          'Small turns now. Keep going until both X and Y read close to 0°00′00″.'
+          'Screws 1 and 2, thumbs in or out together: this moves X.',
+          'Screw 3 on its own: this moves Y.',
+          'Small turns now. Keep going until both X and Y read close to 0′00″.'
         ],
         tip: 'The reading goes from **** to a few minutes (e.g. 4′01″), then down to seconds (e.g. 0′24″ and 0′02″). Slow down as the numbers get small.',
-        media: [
-          { type: 'screen', screens: ['tilt-out', 'tilt-mid', 'tilt-ok'], label: 'Screen' },
-          { type: 'anim', scene: 'levelTwo', label: 'Animation' }
-        ]
+        media: [{ type: 'live', label: 'Footscrews and screen' }, { type: 'anim', scene: 'levelTwo', label: 'Footscrews only' }]
       },
       {
         id: 'level-check', title: 'Check it and open MAGNET Field',
         do: [
           'Turn the instrument round 90° and 180°. Readings should stay close to zero.',
           'If they drift, level again with the same steps.',
-          'When it’s level, close the tilt screen. MAGNET Field loads and opens the home screen.'
+          'When it’s level, tap BACK. MAGNET Field loads and opens the home screen.'
         ],
-        media: [
-          { type: 'screen', screens: ['tilt-ok', 'mfield', 'home'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'level-check', label: 'Screen' }]
       }
     ]
   },
@@ -176,38 +170,34 @@ window.SECTIONS = [
       {
         id: 'job-new', title: 'Create a new job',
         do: [
-          'From the home screen tap Job, then New Job.',
-          'Type the job name: job number and name, e.g. 95248 SAMPLE.',
-          'Tap Next through the setup pages, then finish. MAGNET creates the job and goes back to the home screen with the job name at the top.'
+          'Home screen: tap Job, then New Job.',
+          'Tap the Name box, tap Clear, and type the job number and name (e.g. 95248 SAMPLE). Tap ✓.',
+          'Tap the green ✓ at the top to create the job.',
+          'When Import Status says “Import successfully finished”, tap Close. The job name shows at the top of the home screen.'
         ],
-        media: [
-          { type: 'screen', screens: ['home-job', 'job-menu', 'new-job', 'home-new'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'job-new', label: 'Screen' }]
       },
       {
         id: 'job-station', title: 'Set the station point',
         do: [
-          'Tap Setup, then Backsight.',
-          'Type the occupation point number (e.g. 0001). If it’s a new point you’ll get “Occupation point not found”. Tap to add it.',
-          'In Add Point, set code STN and enter the coordinates. The example uses assumed values: North 1000.000, East 2000.000.',
-          'Tick to save the point.'
+          'Home screen: tap Setup, then Backsight.',
+          'Tap the Occupation Point box, type the station number (e.g. 0001) and tap ✓.',
+          'Under Backsight Point, tap the Point button so it changes to Azimuth (0°00′00″). Tap Next.',
+          '“Occupation point not found” means it’s a new point. Tap Next to add it.',
+          'In Add Point, set Code to STN and enter North, East and Elev. The example uses assumed values: 1000, 2000 and 500.',
+          'Tap the green ✓ to save the point.'
         ],
-        media: [
-          { type: 'screen', screens: ['home-setup', 'occ-warning', 'add-point'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'job-station', label: 'Screen' }]
       },
       {
         id: 'job-backsight', keys: 'azimuth', title: 'Set the first backsight',
         do: [
-          'On the Backsight form there’s no second point yet, so tap the Point button under Backsight Point. It changes to Azimuth.',
-          'Enter 0°00′00″ and tap Next.',
+          'On Backsight: Normal, check Occ is 0001 and Azimuth is 0°00′00″.',
           'Sight your backsight direction and tap Set.',
-          'Check the summary (occupation point, backsight, azimuth) and accept it.'
+          'Check the summary (occupation point, azimuth, HA) and tap ✓. You’re back on the home screen.'
         ],
         tip: 'Starting on an assumed grid with a 0° azimuth is fine for a simple job. Every later setup uses a real backsight to a point you measured.',
-        media: [
-          { type: 'screen', screens: ['bs-azimuth', 'bs-first', 'bs-summary'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'job-backsight', label: 'Screen' }]
       }
     ]
   },
@@ -232,35 +222,29 @@ window.SECTIONS = [
       {
         id: 'shoot-topo', title: 'Open Topo',
         do: [
-          'From the home screen tap Survey, then Topo.',
-          'The Sideshot - Direct screen opens with Point, Code and target height.'
+          'Home screen: tap Survey, then Topo.',
+          'The Sideshot - Direct screen opens with Point, Code and target height (Ht).'
         ],
-        media: [
-          { type: 'screen', screens: ['home-survey', 'survey-menu', 'sideshot'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'shoot-topo', label: 'Screen' }]
       },
       {
         id: 'shoot-measure', title: 'Name, code and measure a point',
         do: [
-          'Check the point number. It counts up by itself after each shot.',
-          'Pick or type the code (e.g. W for wall, STN for a station).',
-          'Check the target height matches the prism you’re shooting, sight the prism and press Meas.'
+          'Tap the Point box to change the point number if you need to. It counts up by itself after each shot.',
+          'Tap the Code box and type the code (e.g. W for wall, STN for a station). Tap ✓.',
+          'Check the target height matches the prism you’re shooting, sight the prism and press ENT to measure.'
         ],
-        media: [
-          { type: 'screen', screens: ['sideshot', 'keyboard', 'sideshot-done'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'shoot-measure', label: 'Screen' }]
       },
       {
         id: 'shoot-next', title: 'Shoot your next station',
         do: [
           'Before you move, shoot the prism sitting where your next setup will go.',
-          'Give it the next point number (e.g. 0002) and code STN.',
-          'Measure it carefully. This point becomes your next occupation point.'
+          'Tap Point and type the next station number (e.g. 0002). Tap Code and type STN.',
+          'Sight the centre of the prism carefully and press ENT. This point becomes your next occupation point.'
         ],
         warn: 'Don’t touch the prism tripod after you’ve shot it. The instrument goes into that same tribrach.',
-        media: [
-          { type: 'anim', scene: 'leapfrog', label: 'Animation' }
-        ]
+        media: [{ type: 'flow', flow: 'shoot-next', label: 'Screen' }, { type: 'anim', scene: 'leapfrog', label: 'Animation' }]
       }
     ]
   },
@@ -305,15 +289,12 @@ window.SECTIONS = [
       {
         id: 'move-relevel', title: 'Re-check level at both ends',
         do: [
-          'Check the tilt screen and touch up the footscrews until X and Y are close to 0.',
+          'In Topo tap ▶, then Tilt. Touch up the footscrews until X and Y are close to 0, then tap BACK.',
           'Check the micro level on the prism tribrach and touch it up.',
           'Turn the prism to face the instrument.'
         ],
         tip: 'You can open the tilt screen from Topo: tap ▶ (menu), then Tilt.',
-        media: [
-          { type: 'screen', screens: ['menu-tilt', 'tilt-ok'], label: 'Screen' },
-          { type: 'anim', scene: 'prismLevel', label: 'Animation' }
-        ]
+        media: [{ type: 'flow', flow: 'move-relevel', label: 'Screen' }, { type: 'anim', scene: 'prismLevel', label: 'Prism level' }]
       }
     ]
   },
@@ -324,15 +305,14 @@ window.SECTIONS = [
       {
         id: 'site-backsight', keys: 'HI height instrument target', title: 'Set up on the new station',
         do: [
-          'In Topo, open the menu and tap Setup, then Backsight.',
-          'Occupation point: the station you just shot (0002). Check the HI.',
-          'Backsight point: where you came from (0001). Check the target height.',
-          'Tap Next.'
+          'In Topo tap ▶, then Setup, then Backsight.',
+          'Tap the Occupation Point box, Clear it, type the station you’re on now (0002) and tap ✓.',
+          'If the button under Backsight Point says Azimuth, tap it so it says Point.',
+          'Tap the Backsight Point box, type where you came from (0001) and tap ✓.',
+          'Check HI and Ht, then tap Next.'
         ],
         tip: 'The example screens use 0.000 for HI and target height. Use the heights your job needs, and ask your PM if you’re not sure.',
-        media: [
-          { type: 'screen', screens: ['menu-backsight', 'bs-form'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'site-backsight', label: 'Screen' }]
       },
       {
         id: 'site-sight', keys: 'laser safety', title: 'Sight the backsight prism',
@@ -351,25 +331,21 @@ window.SECTIONS = [
         id: 'site-check', keys: 'tolerance error check backsight', title: 'Measure, check the errors, then Set',
         do: [
           'Tick Meas Dist so it measures to the backsight, not just the angle.',
-          'Tap Check. MAGNET compares what it measured with the stored point.',
+          'Sight the prism on 0001 and tap Check. MAGNET compares what it measured with the stored point.',
           'Read the HD Error (horizontal) and VD Error (vertical).',
-          'If they’re within your job tolerance, close the results (✕) to go back to Backsight: Normal and tap Set. If not, don’t Set. Work through the list below.'
+          'If they’re within your job tolerance, tap ✕ to close the results, then tap Set. If not, don’t Set. Work through the list below.'
         ],
         warn: 'Big errors usually mean: wrong point number, wrong HI or target height, a tripod bumped during the move, or not level. Fix it and Check again. The numbers on the example screen are not a pass mark. Ask your PM for the tolerance on your job.',
-        media: [
-          { type: 'screen', screens: ['bs-normal', 'bs-results'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'site-check', label: 'Screen' }]
       },
       {
         id: 'site-carry', title: 'Carry on surveying',
         do: [
           'After Set, you’re back in Sideshot - Direct on the new station.',
-          'Keep shooting: check the point number, code and target height each time.',
+          'Keep shooting: check the point number, code and target height each time, then press ENT.',
           'To move again, go back to “Shoot your next station”.'
         ],
-        media: [
-          { type: 'screen', screens: ['sideshot', 'sideshot-done'], label: 'Screen' }
-        ]
+        media: [{ type: 'flow', flow: 'site-carry', label: 'Screen' }]
       }
     ]
   }

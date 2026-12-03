@@ -8,38 +8,39 @@
   const q = (r, s) => r.querySelector(s);
   const ground = `<line class="gnd" x1="20" y1="270" x2="380" y2="270"/><g class="hatch">${Array.from({ length: 18 }, (_, i) => `<line x1="${30 + i * 20}" y1="272" x2="${22 + i * 20}" y2="282"/>`).join('')}</g>`;
 
-  /* Tripod side view. head at (200, hy); legs from head to feet */
+  /* Tripod side view, Leica style: yellow twin upper legs, red head and clamp knobs, metal shoes with step spur. */
   function tripodSVG(extra = '') {
-    return `<svg viewBox="0 0 400 300">${ground}
-      <g id="tp">
-        <line id="lL" class="leg" /><line id="lR" class="leg" /><line id="lC" class="leg back" />
-        <line id="eL" class="leg ext" /><line id="eR" class="leg ext" /><line id="eC" class="leg ext back" />
-        <circle id="kL" class="clamp" r="6"/><circle id="kR" class="clamp" r="6"/>
-        <rect id="head" class="head" width="70" height="12" rx="3"/>
-      </g>${extra}</svg>`;
+    return `<svg viewBox="0 0 400 300">${ground}<g id="tp"><g id="legs"></g><g id="headg"><rect id="head" class="head" width="74" height="10" rx="2"/><rect id="headtop" class="headtop" width="56" height="5" rx="1"/></g></g>${extra}</svg>`;
+  }
+  function legSVG(x0, y0, x1, y1, ext, hiClamp, back) {
+    // upper section from head to clamp (fraction u of full length), lower slides out
+    const u = 0.52 + 0.08 * (1 - ext);
+    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+    const cx = x0 + dx * u, cy = y0 + dy * u;
+    const off = 4.2;
+    const tw = (o) => `<line x1="${x0 + nx * o}" y1="${y0 + ny * o}" x2="${cx + nx * o}" y2="${cy + ny * o}" class="lg-up"/>`;
+    const sx = x1 - dx * 0.08, sy = y1 - dy * 0.08;
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    return `<g class="${back ? 'lg-back' : ''}">${tw(off)}${tw(-off)}
+      <line x1="${x0 + dx * (u - .12)}" y1="${y0 + dy * (u - .12)}" x2="${sx}" y2="${sy}" class="lg-low"/>
+      <g transform="translate(${cx} ${cy}) rotate(${ang})"><rect x="-7" y="-8" width="14" height="16" rx="2" class="lg-clamp"/><circle cx="0" cy="${-13 * Math.sign(nx || 1)}" r="5.5" class="lg-knob${hiClamp ? ' hi' : ''}"/></g>
+      <g transform="translate(${sx} ${sy}) rotate(${ang - 90})"><path d="M-4 0 h8 l-1 14 l-3 6 l-3 -6 z" class="lg-shoe"/><path d="M4 4 h9 v3 h-9z" class="lg-shoe"/></g></g>`;
   }
   function placeTripod(r, hy, spread, ext, clampHi) {
-    const hx = 200, top = hy + 12;
-    const legs = [['L', -1], ['R', 1], ['C', .25]];
-    const footY = 270;
-    legs.forEach(([k, s]) => {
-      const fx = hx + s * spread;
-      const upper = .55; // upper section fraction
-      const mx = L(hx + s * 22, fx, upper), my = L(top, footY, upper);
-      const sx = hx + s * 22;
-      q(r, '#l' + k).setAttribute('x1', sx); q(r, '#l' + k).setAttribute('y1', top);
-      q(r, '#l' + k).setAttribute('x2', mx); q(r, '#l' + k).setAttribute('y2', my);
-      q(r, '#e' + k).setAttribute('x1', L(sx, mx, .7)); q(r, '#e' + k).setAttribute('y1', L(top, my, .7));
-      q(r, '#e' + k).setAttribute('x2', fx); q(r, '#e' + k).setAttribute('y2', footY);
-      if (k !== 'C') { const c = q(r, '#k' + k); c.setAttribute('cx', mx); c.setAttribute('cy', my); c.classList.toggle('hi', !!clampHi); }
+    const hx = 200, top = hy + 10, footY = 270;
+    let h = '';
+    [['C', .3, 1], ['L', -1, 0], ['R', 1, 0]].forEach(([k, sgn, back]) => {
+      h += legSVG(hx + sgn * 24, top, hx + sgn * spread, footY, ext, clampHi, back);
     });
-    q(r, '#head').setAttribute('x', hx - 35); q(r, '#head').setAttribute('y', hy);
+    q(r, '#legs').innerHTML = h;
+    q(r, '#head').setAttribute('x', hx - 37); q(r, '#head').setAttribute('y', hy);
+    q(r, '#headtop').setAttribute('x', hx - 28); q(r, '#headtop').setAttribute('y', hy - 4);
   }
 
   const S = {};
 
   S.tripodExtend = {
-    dur: 9, caps: [[0, 'Undo the leg clamps'], [2.5, 'Slide the legs out to about chin height'], [6.5, 'Tighten each clamp']],
+    dur: 9, caps: [[0, 'Undo the red clamp knob on each leg'], [2.5, 'Slide the lower legs out until the head is about chin height'], [6.5, 'Tighten each red clamp knob']],
     svg: tripodSVG(`<g id="person"><circle cx="330" cy="108" r="14" class="pp"/><line x1="330" y1="122" x2="330" y2="215" class="pp"/><line x1="330" y1="215" x2="318" y2="270" class="pp"/><line x1="330" y1="215" x2="342" y2="270" class="pp"/><line id="chin" x1="240" y1="122" x2="372" y2="122" class="dim"/><text x="345" y="114" class="lbl sm">chin</text></g>`),
     draw(p, r, t) {
       const e = ez(seg(t, 2.5, 6));
@@ -57,14 +58,14 @@
       const hy = L(118, 122, e);
       placeTripod(r, hy, L(26, 110, e), 1, false);
       const sh = ez(seg(t, 4, 6));
-      q(r, '#head').setAttribute('transform', `rotate(${L(8, 0, sh)} 200 128)`);
+      q(r, '#headg').setAttribute('transform', `rotate(${L(8, 0, sh)} 200 128)`);
       q(r, '#tilt').style.opacity = t > 3.5 && t < 6 ? 1 : 0;
       q(r, '#lvl').style.opacity = t >= 6 ? 1 : 0;
     }
   };
 
   S.tripodTread = {
-    dur: 7, caps: [[0, 'Push each foot in with your boot'], [4.5, 'Check all three clamps are tight']],
+    dur: 7, caps: [[0, 'Stand on the step of each metal shoe to push it in'], [4.5, 'Check all three red clamp knobs are tight']],
     svg: tripodSVG(`<g id="boot"><path d="M0 0 h34 l8 10 h-42z" class="boot"/></g><g id="arrow"><path d="M0 -30 v22 m-7 -8 l7 8 l7 -8" class="arr"/></g>`),
     draw(p, r, t) {
       placeTripod(r, 122, 110, 1, t > 4.5);
@@ -109,30 +110,32 @@
      Thumbs sit on the near side of screws 1 and 2. Bubble follows the LEFT thumb.
      mode: 'two' | 'three' | 'both' | 'legs' ; theme: 'ts' | 'prism' */
   function makeLevel(mode, theme, caps) {
-    const P = { 1: [125, 200], 2: [275, 200], 3: [200, 62] };
-    const V = [200, 150];
+    const P = { 1: [125, 80], 2: [275, 80], 3: [200, 218] };
+    const V = [200, 128];
     const sc = k => `<g class="fs" id="f${k}" transform="translate(${P[k][0]} ${P[k][1]})"><circle r="22" class="fsb"/><g class="knurl" id="k${k}">${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-22" x2="0" y2="-15" transform="rotate(${i * 30})"/>`).join('')}</g><text y="6">${k}</text></g>`;
-    const thumb = (k, x, y) => `<g id="th${k}" class="thumbg" transform="translate(${x} ${y})"><ellipse rx="11" ry="15" class="thumb"/><path id="ta${k}" class="arr big" d=""/></g>`;
-    const legs = mode === 'legs' ? `<g class="legs"><line id="legT" x1="200" y1="150" x2="200" y2="8" class="legtop"/><circle id="legTf" cx="200" cy="8" r="9" class="legft"/>
-        <line x1="200" y1="150" x2="40" y2="292" class="legtop"/><circle cx="40" cy="292" r="9" class="legft"/><line x1="200" y1="150" x2="360" y2="292" class="legtop"/><circle cx="360" cy="292" r="9" class="legft"/></g>` : '';
-    const you = mode !== 'legs' ? `<g class="you"><text x="200" y="292" class="lbl">You</text><path d="M178 272 h12 v8 h-12z M210 272 h12 v8 h-12z" class="boot"/></g>` : '';
-    const disp = theme === 'ts' && mode !== 'legs' ? `<rect x="160" y="238" width="80" height="12" rx="2" class="disp"/><text x="200" y="232" class="lbl sm">screen</text>` : '';
-    const prismTop = theme === 'prism' ? `<g transform="translate(330 58)"><rect x="-26" y="-9" width="52" height="18" rx="3" class="yoke"/><rect x="-14" y="-7" width="28" height="14" rx="2" class="glassP"/><text y="30" class="lbl sm">prism on top</text></g>` : '';
+    const thumb = (k, x, y) => `<g id="th${k}" class="thumbg" transform="translate(${x} ${y})"><ellipse rx="11" ry="14" class="thumb"/><path id="ta${k}" class="arr big" d=""/></g>`;
+    // top-view tripod legs (Leica yellow with red clamp), drawn from the head outwards
+    const legTop = (x2, y2, id) => { const dx = x2 - 200, dy = y2 - 140, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+      const p = t => [200 + dx * t, 140 + dy * t];
+      const [ax, ay] = p(.28), [cx, cy] = p(.62), [fx, fy] = p(1);
+      return `<g id="${id}"><line x1="${ax + nx * 4}" y1="${ay + ny * 4}" x2="${cx + nx * 4}" y2="${cy + ny * 4}" class="lg-up"/><line x1="${ax - nx * 4}" y1="${ay - ny * 4}" x2="${cx - nx * 4}" y2="${cy - ny * 4}" class="lg-up"/>
+        <line class="lg-low lgl" x1="${cx}" y1="${cy}" x2="${fx}" y2="${fy}"/><rect class="lg-clamp" x="${cx - 7}" y="${cy - 7}" width="14" height="14" rx="2" transform="rotate(${Math.atan2(dy, dx) * 57.3} ${cx} ${cy})"/><circle class="lg-shoe lgf" cx="${fx}" cy="${fy}" r="7"/></g>`; };
+    const legs = mode === 'legs' ? legTop(200, 2, 'legT') + legTop(26, 292, 'legL') + legTop(374, 292, 'legR') : '';
+    const you = mode !== 'legs' ? `<g class="you"><path d="M180 276 h14 v9 h-14z M206 276 h14 v9 h-14z" class="boot"/><text x="200" y="298" class="lbl sm">You, standing at screw 3</text></g>` : '';
+    const prismTop = theme === 'prism' ? `<g transform="translate(340 40)"><rect x="-26" y="-9" width="52" height="18" rx="3" class="yoke"/><rect x="-14" y="-7" width="28" height="14" rx="2" class="glassP"/><text y="30" class="lbl sm">prism tribrach</text></g>` : '';
     const svg = `<svg viewBox="0 0 400 300" class="lv ${theme}">${legs}
-        <path d="M${P[1]} L${P[2]} L${P[3]}Z" class="tri"/>${disp}${prismTop}
+        <path d="M${P[1]} L${P[2]} L${P[3]}Z" class="tri"/>${prismTop}
         ${sc(1)}${sc(2)}${sc(3)}
-        <g transform="translate(${V[0]} ${V[1]})"><circle r="34" class="vial"/><circle r="11" class="ring"/><circle id="bub" r="9" class="bub"/><path id="bubArr" class="arr" d=""/></g>
-        ${mode !== 'legs' ? thumb(1, 125, 236) + thumb(2, 275, 236) + thumb(3, 200, 98) : ''}${you}
-        <text id="lt" x="125" y="268" class="lbl sm">left thumb</text></svg>`;
-    // horizontal thumb arrow; dir +1 = moving right
+        <g transform="translate(${V[0]} ${V[1]})"><circle r="32" class="vial"/><circle r="10" class="ring"/><circle id="bub" r="8.5" class="bub"/><path id="bubArr" class="arr" d=""/></g>
+        ${mode !== 'legs' ? thumb(1, 125, 114) + thumb(2, 275, 114) + thumb(3, 200, 252) : ''}${you}
+        <text id="lt" x="78" y="128" class="lbl sm">left thumb</text></svg>`;
     const harrow = (r, k, on, dir) => { const a = q(r, '#ta' + k); if (!a) return; a.setAttribute('d', on ? (dir > 0 ? 'M-16 0 h32 m-7 -6 l7 6 l-7 6' : 'M16 0 h-32 m7 -6 l-7 6 l7 6') : ''); };
-    const dur = mode === 'two' ? 12 : mode === 'both' ? 12 : 8;
+    const dur = mode === 'two' ? 12 : mode === 'both' || mode === 'live' ? 12 : 8;
     return {
       dur, caps, svg,
       draw(p, r, t) {
         let bx = 0, by = 0; const rot = { 1: 0, 2: 0, 3: 0 }; const on = { 1: 0, 2: 0, 3: 0 }; const dir = { 1: 1, 2: -1, 3: 1 };
         if (mode === 'two') {
-          // beat 1: thumbs IN (left thumb moves right) -> bubble right to centre
           const e1 = ez(seg(t, 1, 4)), e2 = ez(seg(t, 5.5, 8)), e3 = ez(seg(t, 9, 11.2));
           bx = -20 + 20 * e1 - 16 * e2 + 16 * e3;
           const inA = t > 1 && t < 4, outB = t > 5.5 && t < 8, inC = t > 9 && t < 11.2;
@@ -140,17 +143,18 @@
           const d = outB ? -1 : 1; dir[1] = d; dir[2] = -d;
           rot[1] = -(e1 - e2 + e3) * 300; rot[2] = -rot[1];
         } else if (mode === 'three') {
-          const e = ez(seg(t, 1, 5)); by = L(18, 0, e);
+          const e = ez(seg(t, 1, 5)); by = L(-18, 0, e);
           on[3] = t > 1 && t < 5; dir[3] = 1; rot[3] = -e * 300;
-        } else if (mode === 'both') {
-          const e1 = ez(seg(t, 1, 4.5)), e2 = ez(seg(t, 5.5, 9));
-          bx = L(-18, 0, e1); by = L(16, 0, e2);
-          on[1] = on[2] = t > 1 && t < 4.5; on[3] = t > 5.5 && t < 9;
+        } else if (mode === 'both' || mode === 'live') {
+          const e1 = ez(seg(t, 1, 4.5)), e2 = ez(seg(t, 5.5, 9.5));
+          bx = L(-22, 0, e1); by = L(-18, 0, e2);
+          on[1] = on[2] = t > 1 && t < 4.5; on[3] = t > 5.5 && t < 9.5;
           rot[1] = -e1 * 300; rot[2] = e1 * 300; rot[3] = -e2 * 300;
         } else if (mode === 'legs') {
           const e = ez(seg(t, 1.5, 6)); by = L(-22, 0, e);
-          q(r, '#legT').setAttribute('y2', L(8, 36, e)); q(r, '#legTf').setAttribute('cy', L(8, 36, e));
-          q(r, '#legTf').classList.toggle('hi', t > 1.5 && t < 6);
+          const g = q(r, '#legT'); const sh = L(0, 26, e);
+          g.querySelector('.lgl').setAttribute('y1', 140 - 138 * .62); g.querySelector('.lgl').setAttribute('y2', 2 + sh); g.querySelector('.lgf').setAttribute('cy', 2 + sh);
+          g.querySelector('.lg-clamp').classList.toggle('hi', t > 1.5 && t < 6);
         }
         q(r, '#bub').setAttribute('transform', `translate(${bx} ${by})`);
         q(r, '#bub').classList.toggle('ok', Math.abs(bx) < 1.5 && Math.abs(by) < 1.5);
@@ -160,18 +164,27 @@
           q(r, '#f' + k).classList.toggle('act', !!on[k]);
           const th = q(r, '#th' + k); if (th) th.style.opacity = (k === 3 ? (mode !== 'two') : (mode !== 'three')) ? 1 : 0;
         });
-        const lt = q(r, '#lt'); lt.style.opacity = mode === 'legs' ? 0 : (on[1] ? 1 : .0);
-        // bubble direction arrow (same direction as left thumb)
+        q(r, '#lt').style.opacity = mode === 'legs' ? 0 : (on[1] ? 1 : 0);
         const ba = q(r, '#bubArr');
-        if (on[1] && mode !== 'three') ba.setAttribute('d', dir[1] > 0 ? 'M-14 -22 h28 m-6 -5 l6 5 l-6 5' : 'M14 -22 h-28 m6 -5 l-6 5 l6 5');
+        if (on[1] && mode !== 'three') ba.setAttribute('d', dir[1] > 0 ? 'M-14 -20 h28 m-6 -5 l6 5 l-6 5' : 'M14 -20 h-28 m6 -5 l-6 5 l6 5');
         else ba.setAttribute('d', '');
+        if (mode === 'live') {
+          const host = r.closest('.live'); if (host) {
+            const fmt = v => { const sec = Math.round(Math.abs(v)); if (sec > 270) return '****'; const m = Math.floor(sec / 60), s2 = sec % 60; return (v < 0 && sec ? '-' : '') + m + '′' + String(s2).padStart(2, '0') + '″'; };
+            const xv = bx * 15 + (t > 4.5 ? 24 * (1 - seg(t, 9.5, 11)) : 0), yv = by * 15 + (t > 9.5 ? 2 : 0);
+            const tx = host.querySelector('.tx'), ty = host.querySelector('.ty'), b2 = host.querySelector('.tilt-ring .bub'), hb = host.querySelector('.tilt-h i'), vb = host.querySelector('.tilt-bar i');
+            if (tx) { tx.textContent = fmt(xv); ty.textContent = fmt(yv); tx.parentElement.classList.toggle('good', fmt(xv) !== '****' && Math.abs(xv) < 40); ty.parentElement.classList.toggle('good', fmt(yv) !== '****' && Math.abs(yv) < 40);
+              const cl = v => Math.max(-30, Math.min(30, v / 10)); b2.style.transform = `translate(${cl(xv)}px, ${cl(-yv)}px)`; hb.style.transform = `translateX(${cl(xv)}px)`; vb.style.transform = `translateY(${cl(-yv)}px)`; }
+          }
+        }
       }
     };
   }
-  S.levelTwo = makeLevel('two', 'ts', [[0, 'Stand facing 1 and 2, screen parallel to them'], [1, 'Thumbs in together: left thumb goes right, bubble goes right'], [4.5, 'Bubble centred left to right'], [5.5, 'Thumbs out together: bubble goes left, with your left thumb'], [9, 'Thumbs in again to bring it back. Bubble follows your left thumb.']]);
-  S.levelThree = makeLevel('three', 'ts', [[0, 'Leave 1 and 2 alone'], [1, 'Turn only footscrew 3, the one furthest from you'], [5, 'Bubble centred front to back']]);
+  S.levelTwo = makeLevel('two', 'ts', [[0, 'Stand at screw 3. Screws 1 and 2 are the two at the back.'], [1, 'Thumbs in together: left thumb goes right, bubble goes right'], [4.5, 'Bubble centred left to right'], [5.5, 'Thumbs out together: bubble goes left, with your left thumb'], [9, 'Thumbs in again to bring it back. Bubble follows your left thumb.']]);
+  S.levelThree = makeLevel('three', 'ts', [[0, 'Leave 1 and 2 alone'], [1, 'Turn only footscrew 3, the front one in front of you'], [5, 'Bubble centred front to back']]);
+  S.levelLive = makeLevel('live', 'ts', [[0, 'Tilt screen shows **** until it’s close'], [1, 'Screws 1 and 2, thumbs in together: X comes down'], [5.5, 'Screw 3 on its own: Y comes down'], [9.5, 'X and Y both close to 0. Level.']]);
   S.prismLevel = makeLevel('both', 'prism', [[0, 'Prism tribrach micro level, same method'], [1, 'Footscrews 1 and 2: thumbs in or out together'], [5.5, 'Then footscrew 3 on its own'], [9, 'Bubble in the ring. Done.']]);
-  S.legLevel = makeLevel('legs', 'ts', [[0, 'Bubble sits toward the top leg, so that side is high'], [1.5, 'Shorten that leg a little at a time'], [6, 'Bubble near the centre. Footscrews do the rest.']]);
+  S.legLevel = makeLevel('legs', 'ts', [[0, 'Bubble sits toward the top leg, so that side is high'], [1.5, 'Undo its red clamp and shorten that leg a little'], [6, 'Bubble near the centre. Footscrews do the rest.']]);
 
   S.prismSeat = {
     dur: 8, caps: [[0, 'Line up the three lugs with the tribrach'], [2.5, 'Drop it in'], [4.2, 'Turn the locking lever round'], [6.5, 'Locked']],

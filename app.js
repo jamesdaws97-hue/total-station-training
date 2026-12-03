@@ -109,6 +109,12 @@
     stage.className = 'stage ' + m.type;
     if (m.type === 'anim') {
       ctl = runScene(stage, m.scene, { onEnd: () => playing && mediaDone(), force: playing });
+    } else if (m.type === 'flow') {
+      ctl = runFlow(stage, m.flow, { autoplay: true, loop: !playing, onEnd: () => playing && mediaDone() });
+    } else if (m.type === 'live') {
+      stage.innerHTML = `<div class="live"><div class="live-anim"></div><div class="live-fx">${fxFace(flowTilt('****', '****', 22, -18))}</div></div>`;
+      const sc = runScene(stage.querySelector('.live-anim'), 'levelLive', { onEnd: () => playing && mediaDone(), force: playing });
+      ctl = sc;
     } else if (m.type === 'video') {
       stage.innerHTML = `<div class="vid"><video src="${m.src}" poster="${m.poster}" playsinline muted controls preload="metadata"></video>${m.note ? `<span class="vnote">${m.note}</span>` : ''}</div>`;
       const v = $('video', stage);
