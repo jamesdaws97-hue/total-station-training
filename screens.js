@@ -41,7 +41,7 @@
       html: `<div class="splash"><b>SOKKIA</b><small>Starting…</small></div>` },
     'tilt-out': { caption: 'Tilt screen: **** means it’s still out of range.', html: tilt('****', '****', 28, 22) },
     'tilt-mid': { caption: 'Getting closer: 4′01″. Keep working the footscrews.', html: tilt('****', '4′01″', 14, 10) },
-    'tilt-ok': { caption: 'Level: X 0′24″, Y 0′02″. Both close to zero.', html: tilt('0′24″', '0′02″', 1, 0) },
+    'tilt-ok': { caption: 'Level: X 0′08″, Y 0′02″. Both within 15″.', html: tilt('0′08″', '0′02″', 1, 0) },
     'mfield': { caption: 'MAGNET Field loads after you close the tilt screen.',
       html: `<div class="splash mf"><b>◈ Field</b><small>MAGNET</small></div>` },
     'home': { caption: 'MAGNET Field home screen.', html: bar('FINN PRACTICE4') + homeIcons() },

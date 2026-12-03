@@ -101,15 +101,16 @@ window.SECTIONS = [
           'Watch the electronic tilt screen. X and Y show “****” while it’s still out of range.',
           'Screws 1 and 2, thumbs in or out together: this moves X.',
           'Screw 3 on its own: this moves Y.',
-          'Small turns now. Keep going until both X and Y read close to 0′00″.'
+          'Small turns now. Keep going until both X and Y are within 15 seconds (0′15″ or less, plus or minus).'
         ],
-        tip: 'The reading goes from **** to a few minutes (e.g. 4′01″), then down to seconds (e.g. 0′24″ and 0′02″). Slow down as the numbers get small.',
+        tip: 'The reading goes from **** to a few minutes (e.g. 4′01″), then down to seconds. 0′24″ is not good enough; 0′08″ is. Slow down as the numbers get small.',
+        warn: 'Don’t start until both X and Y are within 15″. More than that and your angles will be out.',
         media: [{ type: 'live', label: 'Footscrews and screen' }, { type: 'anim', scene: 'levelTwo', label: 'Footscrews only' }]
       },
       {
         id: 'level-check', title: 'Check it and open MAGNET Field',
         do: [
-          'Turn the instrument round 90° and 180°. Readings should stay close to zero.',
+          'Turn the instrument round 90° and 180°. X and Y should stay within 15″.',
           'If they drift, level again with the same steps.',
           'When it’s level, tap BACK. MAGNET Field loads and opens the home screen.'
         ],
@@ -289,7 +290,7 @@ window.SECTIONS = [
       {
         id: 'move-relevel', title: 'Re-check level at both ends',
         do: [
-          'In Topo tap ▶, then Tilt. Touch up the footscrews until X and Y are close to 0, then tap BACK.',
+          'In Topo tap ▶, then Tilt. Touch up the footscrews until X and Y are both within 15″, then tap BACK.',
           'Check the micro level on the prism tribrach and touch it up.',
           'Turn the prism to face the instrument.'
         ],

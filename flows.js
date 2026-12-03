@@ -67,12 +67,13 @@
   F['power-on'] = [
     { cap: 'Press the green power key', screen: off, act: [{ key: 'pwr' }] },
     { cap: 'The Sokkia screen shows while it starts', screen: splash, act: [{ wait: 1800 }] },
-    { cap: 'It opens the tilt screen. **** means it’s not level yet.', screen: () => tilt('****', '****', 28, 22), act: [{ wait: 1800 }] }
+    { cap: 'It opens the tilt screen. **** means it’s not level yet. You need X and Y within 15″.', screen: () => tilt('****', '****', 28, 22), act: [{ wait: 1800 }] }
   ];
 
   F['level-check'] = [
-    { cap: 'Both X and Y close to zero: it’s level', screen: () => tilt('0′24″', '0′02″', 1, 0), act: [{ wait: 1400 }] },
-    { cap: 'Tap BACK to close the tilt screen', screen: () => tilt('0′24″', '0′02″', 1, 0), act: [{ tap: 'back' }] },
+    { cap: 'X 0′24″ is still too much. Touch up screws 1 and 2.', screen: () => tilt('0′24″', '0′02″', 2, 0), act: [{ wait: 1800 }] },
+    { cap: 'X 0′08″, Y 0′02″: both within 15″. It’s level.', screen: () => tilt('0′08″', '0′02″', 1, 0), act: [{ wait: 1600 }] },
+    { cap: 'Tap BACK to close the tilt screen', screen: () => tilt('0′08″', '0′02″', 1, 0), act: [{ tap: 'back' }] },
     { cap: 'MAGNET Field loads', screen: mfSplash, act: [{ wait: 1800 }] },
     { cap: 'The home screen opens with the last job at the top', screen: () => home(J0), act: [{ wait: 1600 }] }
   ];
@@ -146,8 +147,8 @@
   F['move-relevel'] = [
     { cap: 'In Topo, tap ▶ to open the menu', screen: () => sideshot({ pt: '0003', code: 'STN' }), act: [{ tap: 'menu' }] },
     { cap: 'Tap Tilt', screen: () => menu({ pt: '0003', code: 'STN' }), act: [{ tap: 'tilt' }] },
-    { cap: 'Touch up the footscrews until X and Y are close to 0', screen: () => tilt('0′11″', '-0′15″', 3, -4), act: [{ wait: 1600 }] },
-    { cap: 'Level. Tap BACK.', screen: () => tilt('0′01″', '0′02″', 0, 0), act: [{ tap: 'back' }] }
+    { cap: 'Y -0′38″ is outside 15″. Touch up the footscrews.', screen: () => tilt('0′11″', '-0′38″', 3, -6), act: [{ wait: 1800 }] },
+    { cap: 'Both within 15″. Level. Tap BACK.', screen: () => tilt('0′01″', '0′02″', 0, 0), act: [{ tap: 'back' }] }
   ];
 
   F['site-backsight'] = [

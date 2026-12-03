@@ -171,9 +171,9 @@
         if (mode === 'live') {
           const host = r.closest('.live'); if (host) {
             const fmt = v => { const sec = Math.round(Math.abs(v)); if (sec > 270) return '****'; const m = Math.floor(sec / 60), s2 = sec % 60; return (v < 0 && sec ? '-' : '') + m + '′' + String(s2).padStart(2, '0') + '″'; };
-            const xv = bx * 15 + (t > 4.5 ? 24 * (1 - seg(t, 9.5, 11)) : 0), yv = by * 15 + (t > 9.5 ? 2 : 0);
+            const xv = bx * 15 + (t > 4.5 ? 8 : 0), yv = by * 15 + (t > 9.5 ? 2 : 0);
             const tx = host.querySelector('.tx'), ty = host.querySelector('.ty'), b2 = host.querySelector('.tilt-ring .bub'), hb = host.querySelector('.tilt-h i'), vb = host.querySelector('.tilt-bar i');
-            if (tx) { tx.textContent = fmt(xv); ty.textContent = fmt(yv); tx.parentElement.classList.toggle('good', fmt(xv) !== '****' && Math.abs(xv) < 40); ty.parentElement.classList.toggle('good', fmt(yv) !== '****' && Math.abs(yv) < 40);
+            if (tx) { tx.textContent = fmt(xv); ty.textContent = fmt(yv); tx.parentElement.classList.toggle('good', Math.abs(xv) <= 15); ty.parentElement.classList.toggle('good', Math.abs(yv) <= 15); tx.parentElement.classList.toggle('bad', fmt(xv) !== '****' && Math.abs(xv) > 15); ty.parentElement.classList.toggle('bad', fmt(yv) !== '****' && Math.abs(yv) > 15);
               const cl = v => Math.max(-30, Math.min(30, v / 10)); b2.style.transform = `translate(${cl(xv)}px, ${cl(-yv)}px)`; hb.style.transform = `translateX(${cl(xv)}px)`; vb.style.transform = `translateY(${cl(-yv)}px)`; }
           }
         }
@@ -182,7 +182,7 @@
   }
   S.levelTwo = makeLevel('two', 'ts', [[0, 'Stand at screw 3. Screws 1 and 2 are the two at the back.'], [1, 'Thumbs in together: left thumb goes right, bubble goes right'], [4.5, 'Bubble centred left to right'], [5.5, 'Thumbs out together: bubble goes left, with your left thumb'], [9, 'Thumbs in again to bring it back. Bubble follows your left thumb.']]);
   S.levelThree = makeLevel('three', 'ts', [[0, 'Leave 1 and 2 alone'], [1, 'Turn only footscrew 3, the front one in front of you'], [5, 'Bubble centred front to back']]);
-  S.levelLive = makeLevel('live', 'ts', [[0, 'Tilt screen shows **** until it’s close'], [1, 'Screws 1 and 2, thumbs in together: X comes down'], [5.5, 'Screw 3 on its own: Y comes down'], [9.5, 'X and Y both close to 0. Level.']]);
+  S.levelLive = makeLevel('live', 'ts', [[0, 'Tilt screen shows **** until it’s close'], [1, 'Screws 1 and 2, thumbs in together: X comes down'], [5.5, 'Screw 3 on its own: Y comes down'], [9.5, 'X and Y both within 15″. Level.']]);
   S.prismLevel = makeLevel('both', 'prism', [[0, 'Prism tribrach micro level, same method'], [1, 'Footscrews 1 and 2: thumbs in or out together'], [5.5, 'Then footscrew 3 on its own'], [9, 'Bubble in the ring. Done.']]);
   S.legLevel = makeLevel('legs', 'ts', [[0, 'Bubble sits toward the top leg, so that side is high'], [1.5, 'Undo its red clamp and shorten that leg a little'], [6, 'Bubble near the centre. Footscrews do the rest.']]);
 

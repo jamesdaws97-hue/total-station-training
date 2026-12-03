@@ -429,3 +429,4 @@ button { font: inherit; color: inherit; }
   .fx-side .sh { grid-column: auto; }
   .flow { padding: 8px; }
 }
+.tilt-vals .bad { color: #b3261e; }
